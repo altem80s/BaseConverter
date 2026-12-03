@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert between binary, octal, decimal, and hexadecimal number systems and explore each mathematical step.">
+  <title>Number Base Converter | BaseLab</title>
+  <link rel="stylesheet" href="baselab-updated-style.css">
+  <script src="baselab-updated-script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="BaseLab home"><span class="brand-mark">B<span>↔</span>4</span><span>BaseLab</span></a>
+      <span class="header-note">NUMBER SYSTEM EXPLORER</span>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow">COMPUTER SCIENCE · NUMBER SYSTEMS</p>
+      <h1>Number Base <span class="accent">Converter</span></h1>
+      <p class="hero-copy">Convert between Binary, Octal, Decimal, and Hexadecimal, then explore the mathematics behind every conversion.</p>
+    </section>
+
+    <section class="converter-card panel" aria-labelledby="converter-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / CONVERTER</p><h2 id="converter-heading">Convert a value</h2></div>
+        <span class="live-indicator"><span></span> Runs locally</span>
+      </div>
+
+      <form id="converter-form" novalidate>
+        <div class="base-selectors">
+          <div class="selector-field">
+            <label class="field-label" for="input-base">INPUT BASE</label>
+            <select id="input-base" name="inputBase">
+              <option value="2">Binary (Base 2)</option>
+              <option value="8">Octal (Base 8)</option>
+              <option value="10" selected>Decimal (Base 10)</option>
+              <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+          </div>
+          <div class="swap-mark" aria-hidden="true">→</div>
+          <div class="selector-field">
+            <label class="field-label" for="output-base">OUTPUT BASE</label>
+            <select id="output-base" name="outputBase">
+              <option value="2" selected>Binary (Base 2)</option>
+              <option value="8">Octal (Base 8)</option>
+              <option value="10">Decimal (Base 10)</option>
+              <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-label" for="number-input">ENTER A NUMBER <span id="input-base-label">BASE 10</span></label>
+        <div class="input-wrap">
+          <span class="input-prefix" id="input-prefix">10</span>
+          <input id="number-input" name="number" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 25" aria-describedby="input-hint error-message" required>
+        </div>
+        <div class="field-meta"><span id="input-hint">Use digits 0–9.</span><span id="char-count">0 characters</span></div>
+        <p class="error-message" id="error-message" role="alert" aria-live="polite"></p>
+        <div class="actions">
+          <button class="button button-primary" type="submit">Convert <span aria-hidden="true">→</span></button>
+          <button class="button button-secondary" id="clear-button" type="button">Clear</button>
+          <button class="button button-secondary" id="swap-button" type="button" aria-label="Swap input and output bases">Swap bases ↔</button>
+        </div>
+      </form>
+
+      <div class="result-box" id="result-box" aria-live="polite" aria-atomic="true">
+        <div class="result-topline"><span class="field-label" id="result-label">BINARY RESULT <span>BASE 2</span></span><span class="result-status" id="result-status">AWAITING INPUT</span></div>
+        <div class="result-value placeholder" id="result-value">Your result will appear here</div>
+        <div class="result-footer"><span id="result-description">Enter a value above to get started.</span><button class="copy-button" id="copy-button" type="button" disabled><span aria-hidden="true">▢</span> Copy result</button></div>
+      </div>
+    </section>
+
+    <section class="work-section panel" aria-labelledby="work-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / MATHEMATICAL BREAKDOWN</p><h2 id="work-heading">Understand the conversion</h2></div>
+        <span class="section-number">∑</span>
+      </div>
+      <p class="section-intro">See how positional values convert to decimal and how repeated division produces the result in your selected base.</p>
+      <details class="work-details" id="work-details">
+        <summary><span><strong>Show Your Work</strong><small id="work-summary-hint">Convert a value to generate a step-by-step explanation.</small></span><span class="chevron" aria-hidden="true">＋</span></summary>
+        <div class="work-content" id="work-content"><div class="empty-work">Your conversion steps will appear here after you convert a number.</div></div>
+      </details>
+    </section>
+
+    <section class="reference-section panel" aria-labelledby="reference-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / QUICK REFERENCE</p><h2 id="reference-heading">Number system reference table</h2></div>
+        <span class="section-number">0–15</span>
+      </div>
+      <p class="section-intro">The same values written in all four number systems. A highlighted row indicates a value used in your latest conversion when it is between 0 and 15.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">DECIMAL</th><th scope="col">BINARY</th><th scope="col">OCTAL</th><th scope="col">HEXADECIMAL</th></tr></thead>
+          <tbody id="reference-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note"><span class="legend-dot"></span> Highlighted row matches the latest input or result when applicable.</p>
+    </section>
+
+    <section class="position-section" aria-labelledby="position-heading">
+      <div class="section-heading position-title">
+        <div><p class="eyebrow">04 / THE MATHEMATICS</p><h2 id="position-heading">How positional notation works</h2></div>
+      </div>
+      <p class="section-intro">Each position represents a power of its number system's base. The rightmost position is always the base raised to zero.</p>
+      <div class="concept-grid">
+        <article class="concept-card panel">
+          <div class="concept-top"><span class="base-tag">BASE 2</span><h3>Binary</h3></div>
+          <p>Uses 0 and 1. Each position represents a power of 2.</p>
+          <div class="worked-example"><span class="example-label">EXAMPLE · 1011₂</span><code>(1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)</code><code>= 8 + 0 + 2 + 1</code><strong>= 11₁₀</strong></div>
+        </article>
+        <article class="concept-card panel">
+          <div class="concept-top"><span class="base-tag purple">BASE 8</span><h3>Octal</h3></div>
+          <p>Uses digits 0–7. Each position represents a power of 8.</p>
+          <div class="worked-example"><span class="example-label">EXAMPLE · 17₈</span><code>(1 × 8¹) + (7 × 8⁰)</code><code>= 8 + 7</code><strong>= 15₁₀</strong></div>
+        </article>
+        <article class="concept-card panel">
+          <div class="concept-top"><span class="base-tag green">BASE 10</span><h3>Decimal</h3></div>
+          <p>Uses digits 0–9. Each position represents a power of 10.</p>
+          <div class="worked-example"><span class="example-label">EXAMPLE · 25₁₀</span><code>(2 × 10¹) + (5 × 10⁰)</code><code>= 20 + 5</code><strong>= 25₁₀</strong></div>
+        </article>
+        <article class="concept-card panel">
+          <div class="concept-top"><span class="base-tag purple">BASE 16</span><h3>Hexadecimal</h3></div>
+          <p>Uses digits 0–9 and letters A–F, where A = 10 through F = 15.</p>
+          <div class="worked-example"><span class="example-label">EXAMPLE · 2F₁₆</span><code>(2 × 16¹) + (15 × 16⁰)</code><code>= 32 + 15</code><strong>= 47₁₀</strong></div>
+        </article>
+      </div>
+      <div class="key-insight"><span class="insight-icon">↔</span><p><strong>Remember:</strong> To convert any whole number between bases, first evaluate its positional values, then express the resulting value in the target base. Four binary bits represent 16 values, which is why one hexadecimal digit corresponds to exactly four binary bits.</p></div>
+    </section>
+
+    <footer class="site-footer"><span>BaseLab <span class="footer-dot">·</span> Number System Explorer</span><span>Built with HTML, CSS & JavaScript</span></footer>
+  </main>
+</body>
+</html>
