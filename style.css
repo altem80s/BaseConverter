@@ -148,3 +148,26 @@ tbody tr.highlight td{color:#2056c9;font-weight:500}
   .swap-mark{height:20px;transform:rotate(90deg)}
   .actions .button{width:100%}
 }
+
+
+/* Mathematical base subscripts for the entered value and conversion result. */
+.input-wrap{position:relative}
+.input-wrap input{padding-right:36px}
+.input-base-subscript{
+  position:absolute;
+  top:50%;
+  transform:translateY(-18%);
+  z-index:1;
+  color:#69758a;
+  font-family:var(--mono);
+  font-size:11px;
+  line-height:1;
+  pointer-events:none;
+}
+.input-base-subscript[hidden]{display:none}
+.result-value .base-subscript{
+  font-size:.55em;
+  vertical-align:sub;
+  line-height:0;
+  margin-left:2px;
+}
