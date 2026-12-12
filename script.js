@@ -17,6 +17,7 @@ const elements = {
   outputBase: document.getElementById('output-base'),
   inputBaseLabel: document.getElementById('input-base-label'),
   inputPrefix: document.getElementById('input-prefix'),
+  inputBaseSubscript: document.getElementById('input-base-subscript'),
   inputHint: document.getElementById('input-hint'),
   charCount: document.getElementById('char-count'),
   error: document.getElementById('error-message'),
@@ -91,6 +92,33 @@ function parseToBigInt(raw, base) {
 
 function formatBigInt(value, base) {
   return value.toString(base).toUpperCase();
+}
+
+function renderBaseNumber(container, value, base) {
+  container.replaceChildren(document.createTextNode(value));
+  container.append(makeElement('sub', 'base-subscript', String(base)));
+}
+
+function updateInputBaseSubscript() {
+  const base = Number(elements.inputBase.value);
+  const marker = elements.inputBaseSubscript;
+  const input = elements.input;
+  const value = input.value;
+
+  marker.textContent = String(base);
+  marker.hidden = !value;
+  if (!value) return;
+
+  const styles = window.getComputedStyle(input);
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  context.font = styles.font;
+  const textWidth = context.measureText(value).width;
+  const leftPadding = parseFloat(styles.paddingLeft) || 0;
+  const left = input.offsetLeft + leftPadding + textWidth + 3;
+
+  marker.style.left = `${left}px`;
+  marker.hidden = left > input.parentElement.clientWidth - 22;
 }
 
 function addStep(container, number, title, description) {
@@ -309,6 +337,7 @@ function updateBaseLabels() {
   const inputInfo = BASE_INFO[inputBase];
 
   elements.inputBaseLabel.textContent = `BASE ${inputBase}`;
+  updateInputBaseSubscript();
   elements.inputPrefix.textContent = inputInfo.prefix || String(inputBase);
   elements.inputHint.textContent = inputInfo.hint;
 
@@ -384,7 +413,7 @@ function convert(event) {
 
     lastResult = result;
 
-    elements.resultValue.textContent = result;
+    renderBaseNumber(elements.resultValue, result, outputBase);
     elements.resultValue.classList.remove('placeholder');
 
     elements.resultStatus.textContent = 'CONVERSION COMPLETE';
@@ -426,6 +455,8 @@ elements.input.addEventListener('input', () => {
   elements.charCount.textContent =
     `${elements.input.value.length} character${elements.input.value.length === 1 ? '' : 's'}`;
 
+  updateInputBaseSubscript();
+
   elements.error.textContent = '';
 
   elements.input.removeAttribute('aria-invalid');
@@ -443,6 +474,7 @@ elements.outputBase.addEventListener('change', () => {
 
 elements.clear.addEventListener('click', () => {
   elements.input.value = '';
+  updateInputBaseSubscript();
   elements.charCount.textContent = '0 characters';
   elements.error.textContent = '';
 
